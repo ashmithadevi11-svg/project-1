@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathi Tailoring – Custom Tailoring &amp; Design</title>
+<meta name="description" content="Mathi Tailoring – clothes you’ll love wearing, made to fit you.">
+
+<!--
+  NOTE ON IMAGES: the image URLs below come from Figma and are temporary (they expire ~7 days
+  after export). Download each one and replace the src with a local file (e.g. images/hero.png).
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #fff8f5;
+    --bg-soft: #fff1e9;
+    --bg-peach: #ffeadc;
+    --bg-blush: #f5ddd8;
+    --bg-dark: #3f2d1e;
+    --ink: #28180b;
+    --muted: #53433f;
+    --placeholder: #86736e;
+    --border: #d8c2bc;
+    --accent: #6e3324;
+    --gold: #603d02;
+    --cream: #ffede2;
+    --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, p, ul { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  section[id], header[id], footer[id] { scroll-margin-top: 0; }
+
+  /* ---------- Type ---------- */
+  .h1 {
+    font-family: var(--serif); font-weight: 600;
+    font-size: 52px; line-height: 60px; letter-spacing: -0.5px; color: var(--ink);
+  }
+  .h2 {
+    font-family: var(--serif); font-weight: 600;
+    font-size: 36px; line-height: 44px; letter-spacing: -0.25px; color: var(--ink);
+  }
+  .h3 {
+    font-family: var(--serif); font-weight: 600;
+    font-size: 20px; line-height: 28px; color: var(--ink);
+  }
+  .lead { font-size: 17px; line-height: 28px; color: var(--muted); }
+  .body { font-size: 15px; line-height: 24px; color: var(--muted); }
+  .eyebrow {
+    font-size: 12px; line-height: 16px; font-weight: 500;
+    letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold);
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--sans); font-size: 14px; line-height: 20px; font-weight: 500;
+    letter-spacing: 0.25px; white-space: nowrap; cursor: pointer;
+    border-radius: 9999px; border: 1px solid transparent;
+    transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary {
+    background: var(--accent); color: #fff; padding: 14px 28px;
+    box-shadow: 0 1px 1px rgba(0,0,0,.05);
+  }
+  .btn-primary:hover { background: #5a281c; transform: translateY(-1px); }
+  .btn-secondary {
+    background: #fff; color: var(--ink); border-color: var(--border); padding: 14px 28px;
+  }
+  .btn-secondary:hover { background: var(--bg-soft); transform: translateY(-1px); }
+  .btn:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--gold); outline-offset: 2px;
+  }
+
+  /* ---------- Image crop helper (reproduces Figma crops responsively) ---------- */
+  .crop { position: relative; overflow: hidden; }
+  .crop img { position: absolute; max-width: none; object-fit: cover; }
+
+  /* ---------- 1. Header ---------- */
+  .site-header {
+    background: var(--bg);
+    border-bottom: 1px solid rgba(216,194,188,.6);
+    padding: 0 96px;
+  }
+  .site-header .inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0; max-width: 1480px; margin: 0 auto; gap: 24px;
+  }
+  .brand { display: flex; flex-direction: column; border-radius: 6px; }
+  .brand-name { font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 30px; color: var(--ink); }
+  .brand-tag { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .3px; color: var(--muted); }
+  .nav { display: flex; align-items: center; gap: 28px; }
+  .nav a.link { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .25px; color: var(--ink); border-radius: 6px; }
+  .nav a.link:hover { color: var(--accent); }
+  .nav-toggle {
+    display: none; width: 44px; height: 44px; border-radius: 12px;
+    border: 1px solid var(--border); background: #fff; cursor: pointer;
+    align-items: center; justify-content: center;
+  }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
+    display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; position: relative; content: "";
+  }
+  .nav-toggle span::before { position: absolute; top: -6px; left: 0; }
+  .nav-toggle span::after { position: absolute; top: 6px; left: 0; }
+
+  /* ---------- 2. Hero ---------- */
+  .hero { background: var(--bg); padding: 80px 96px; }
+  .hero .grid {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px;
+    align-items: center; max-width: 1480px; margin: 0 auto;
+  }
+  .hero-copy { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+  .hero-copy .lead { max-width: 520px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding-top: 4px; }
+  .hero-note { display: flex; align-items: center; gap: 12px; padding-top: 4px; }
+  .hero-note .dash { width: 32px; border-top: 1px dashed var(--gold); flex: none; }
+  .hero-note p { font-size: 15px; line-height: 24px; color: var(--muted); }
+  .hero-art {
+    grid-column: 7 / span 6;
+    background: rgba(255,241,233,.6); border: 1px dashed var(--border);
+    border-radius: 24px; padding: 13px;
+  }
+  .hero-art .frame {
+    background: var(--bg-peach); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,.05); aspect-ratio: 4 / 3;
+  }
+
+  /* ---------- 3. Achievements ---------- */
+  .achieve {
+    background: var(--bg-soft);
+    border-top: 1px solid rgba(216,194,188,.5); border-bottom: 1px solid rgba(216,194,188,.5);
+    padding: 81px 64px;
+  }
+  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 32px; }
+  .achieve .top {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px; align-items: center;
+  }
+  .craft-photo {
+    grid-column: 1 / span 5;
+    background: var(--bg-peach); border: 1px solid var(--border); border-radius: 24px;
+    padding: 1px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.05);
+  }
+  .craft-photo .crop { aspect-ratio: 4 / 3; border-radius: 23px; }
+  .approach { grid-column: 6 / span 7; display: flex; flex-direction: column; gap: 16px; }
+  .approach .lead { max-width: 694px; }
+  .stats { display: flex; gap: 24px; margin-top: 48px; }
+  .stat {
+    flex: 1 1 0; min-width: 0; background: #fff; border: 1px solid var(--border);
+    border-radius: 24px; padding: 25px 25px 49px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .stat .num { font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 32px; color: var(--accent); }
+  .stat .num sup { font-size: 16px; font-weight: 400; vertical-align: baseline; position: relative; top: -6px; }
+  .stat .cap { font-size: 15px; line-height: 24px; color: var(--muted); }
+
+  /* ---------- 4. Lead form ---------- */
+  .lead-form { background: var(--bg); padding: 80px 96px; }
+  .lead-form .grid {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px;
+    align-items: start; max-width: 1480px; margin: 0 auto;
+  }
+  .lf-left { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 24px; }
+  .lf-left .intro { display: flex; flex-direction: column; gap: 16px; }
+  .lf-photo {
+    background: var(--bg-soft); border: 1px solid var(--border); border-radius: 24px;
+    padding: 9px; overflow: hidden;
+  }
+  .lf-photo .crop { aspect-ratio: 4 / 3; border-radius: 16px; }
+  .form-card {
+    grid-column: 6 / span 7; background: #fff; border: 1px solid var(--border);
+    border-radius: 24px; padding: 33px; box-shadow: 0 1px 1px rgba(0,0,0,.05);
+  }
+  form { display: flex; flex-direction: column; gap: 20px; }
+  .row { display: flex; gap: 20px; }
+  .field { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .25px; color: var(--ink); }
+  .field input {
+    width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 15px 17px 16px; font-family: var(--sans); font-size: 15px; line-height: 24px; color: var(--ink);
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .field input::placeholder { color: var(--placeholder); }
+  .field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(110,51,36,.12); }
+  .field input.invalid { border-color: #b3261e; }
+  .submit-wrap { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+  .submit-wrap .btn-primary { width: 70.6%; padding: 14px 28px; border: 0; font-family: var(--sans); }
+  .submit-wrap .btn-primary[disabled] { opacity: .65; cursor: progress; transform: none; }
+  .form-note { font-size: 15px; line-height: 24px; color: var(--muted); }
+  .form-status { font-size: 14px; line-height: 20px; font-weight: 500; border-radius: 12px; padding: 0; display: none; }
+  .form-status.show { display: block; padding: 12px 16px; }
+  .form-status.ok { background: #eef7ee; color: #1e5b2b; border: 1px solid #bfdcc3; }
+  .form-status.err { background: #fdeceb; color: #8c1d18; border: 1px solid #f1c3c0; }
+
+  /* ---------- 5. Occasions ---------- */
+  .occasions { background: var(--bg-soft); border-top: 1px solid rgba(216,194,188,.5); padding: 81px 64px 80px; }
+  .sec-head { max-width: 672px; display: flex; flex-direction: column; gap: 16px; }
+  .occ-grid {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; margin-top: 40px; align-items: start;
+  }
+  .card {
+    background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 1px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,.05); grid-column: span 2; transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(110,51,36,.10); }
+  .card.wide { grid-column: span 3; }
+  .card .pic { height: 224px; background: var(--bg-peach); }
+  .card .txt { padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .center-cta { display: flex; justify-content: center; padding-top: 8px; margin-top: 40px; }
+
+  /* ---------- 6. Reviews ---------- */
+  .reviews { background: var(--bg-blush); padding: 80px 64px; }
+  .reviews .sec-head { gap: 12px; }
+  .rev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+  .rev {
+    background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 29px;
+    display: flex; flex-direction: column; gap: 24px; justify-content: space-between;
+  }
+  .rev .qmark { font-family: var(--serif); font-weight: 600; font-size: 36px; line-height: 36px; letter-spacing: -.25px; color: var(--gold); margin-bottom: 12px; }
+  .rev .quote { font-size: 15px; line-height: 24px; color: var(--ink); }
+  .rev .who { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .25px; color: var(--muted); }
+
+  /* ---------- 7. FAQ ---------- */
+  .faq { background: var(--bg); padding: 80px 192px; }
+  .faq .wrap { max-width: 896px; }
+  .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 40px; }
+  details.qa { background: #fff; border: 1px solid var(--border); border-radius: 16px; }
+  details.qa summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 20px 24px; border-radius: 16px;
+    font-size: 16px; line-height: 24px; font-weight: 600; color: var(--ink);
+  }
+  details.qa summary::-webkit-details-marker { display: none; }
+  .qa-icon {
+    flex: none; width: 32px; height: 32px; border-radius: 9999px; background: var(--bg-soft);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qa-icon svg { width: 20px; height: 20px; stroke: var(--accent); transition: transform .2s ease; }
+  details.qa[open] .qa-icon svg { transform: rotate(45deg); }
+  details.qa .ans { padding: 0 24px 20px; font-size: 15px; line-height: 24px; color: var(--muted); }
+
+  /* ---------- 8. Footer ---------- */
+  .site-footer { background: var(--bg-dark); padding: 0 64px; }
+  .site-footer .wrap { padding-top: 64px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 48px; }
+  .f-cta {
+    display: flex; align-items: center; justify-content: space-between; gap: 32px;
+    padding-bottom: 41px; border-bottom: 1px solid rgba(216,194,188,.25);
+  }
+  .f-cta .txt { max-width: 576px; display: flex; flex-direction: column; gap: 12px; }
+  .f-cta .h2 { color: var(--cream); }
+  .f-cta p { font-size: 17px; line-height: 28px; color: rgba(255,237,226,.85); }
+  .f-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
+  .f-col { display: flex; flex-direction: column; gap: 12px; }
+  .f-col.biz { gap: 8px; }
+  .f-brand { font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 32px; color: var(--cream); }
+  .f-head { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--cream); }
+  .f-col p, .f-col li, .f-col a { font-size: 15px; line-height: 24px; color: rgba(255,237,226,.8); }
+  .f-col ul { display: flex; flex-direction: column; gap: 8px; }
+  .f-col a:hover { color: var(--cream); }
+  .f-bottom { border-top: 1px solid rgba(216,194,188,.25); padding-top: 25px; }
+  .f-bottom p { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .5px; color: rgba(255,237,226,.75); }
+
+  /* ================= Responsive ================= */
+  @media (max-width: 1200px) {
+    .site-header, .hero, .lead-form { padding-left: 48px; padding-right: 48px; }
+    .faq { padding-left: 48px; padding-right: 48px; }
+  }
+
+  @media (max-width: 960px) {
+    .h1 { font-size: 42px; line-height: 50px; }
+    .br-d { display: none; }
+
+    .nav-toggle { display: inline-flex; }
+    .nav {
+      display: none; position: absolute; left: 0; right: 0; top: 100%;
+      background: var(--bg); border-bottom: 1px solid rgba(216,194,188,.6);
+      flex-direction: column; align-items: stretch; gap: 4px; padding: 16px 24px 24px; z-index: 20;
+    }
+    .nav.open { display: flex; }
+    .nav a.link { padding: 12px 8px; }
+    .nav .btn { margin-top: 8px; }
+    .site-header { position: relative; }
+
+    .hero { padding-top: 56px; padding-bottom: 56px; }
+    .hero-copy, .hero-art, .craft-photo, .approach, .lf-left, .form-card { grid-column: 1 / -1; }
+    .hero .grid, .achieve .top, .lead-form .grid { gap: 40px; }
+
+    .achieve, .occasions, .reviews { padding-left: 24px; padding-right: 24px; }
+    .stats { flex-wrap: wrap; }
+    .stat { flex: 1 1 calc(50% - 12px); }
+
+    .occ-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card, .card.wide { grid-column: span 1; }
+    .card:last-child { grid-column: 1 / -1; }
+    .rev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .faq { padding-left: 24px; padding-right: 24px; }
+    .site-footer { padding-left: 24px; padding-right: 24px; }
+    .f-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 640px) {
+    .site-header, .hero, .lead-form { padding-left: 20px; padding-right: 20px; }
+    .wrap { padding: 0 8px; }
+    .h1 { font-size: 34px; line-height: 42px; letter-spacing: -.3px; }
+    .h2 { font-size: 28px; line-height: 36px; }
+    .lead { font-size: 16px; line-height: 26px; }
+
+    .hero { padding-top: 40px; padding-bottom: 40px; }
+    .hero-ctas .btn { flex: 1 1 100%; }
+    .achieve, .occasions, .reviews { padding-top: 56px; padding-bottom: 56px; padding-left: 16px; padding-right: 16px; }
+    .lead-form { padding-top: 56px; padding-bottom: 56px; }
+    .stat { flex: 1 1 100%; padding-bottom: 25px; }
+
+    .row { flex-direction: column; gap: 20px; }
+    .form-card { padding: 22px 18px; }
+    .submit-wrap .btn-primary { width: 100%; }
+
+    .occ-grid, .rev-grid { grid-template-columns: 1fr; }
+    .card:last-child { grid-column: auto; }
+
+    .faq { padding: 56px 16px; }
+    details.qa summary { padding: 16px 18px; font-size: 15px; }
+    details.qa .ans { padding: 0 18px 16px; }
+
+    .site-footer { padding-left: 16px; padding-right: 16px; }
+    .site-footer .wrap { padding-top: 48px; padding-bottom: 40px; }
+    .f-cta { flex-direction: column; align-items: flex-start; }
+    .f-cols { grid-template-columns: 1fr; gap: 28px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ============ 1. NAVIGATION BAR ============ -->
+<header class="site-header" id="top">
+  <div class="inner">
+    <a class="brand" href="#home" aria-label="Mathi Tailoring – home">
+      <span class="brand-name">Mathi Tailoring</span>
+      <span class="brand-tag">Custom Tailoring &amp; Design</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav"><span></span></button>
+
+    <nav class="nav" id="primaryNav" aria-label="Primary navigation">
+      <a class="link" href="#home">Home</a>
+      <a class="link" href="#occasions">Occasions</a>
+      <a class="link" href="#reviews">Reviews</a>
+      <a class="link" href="#faqs">FAQs</a>
+      <a class="link" href="#contact">Contact</a>
+      <a class="btn btn-primary" href="#contact">Book a Consultation</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ 2. HERO SECTION ============ -->
+  <section class="hero" id="home">
+    <div class="grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Made for you, from the first stitch</p>
+        <h1 class="h1">Clothes you’ll love<br class="br-d"> wearing, made to fit you.</h1>
+        <p class="lead">Have a design in mind or need a little inspiration? At Mathi Tailoring, we help you bring it to life with thoughtful design, careful stitching and a fit that feels just right.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#contact">Book a Consultation</a>
+          <a class="btn btn-secondary" href="#occasions">Explore Occasions</a>
+        </div>
+        <div class="hero-note">
+          <span class="dash" aria-hidden="true"></span>
+          <p>From everyday favourites to outfits for your biggest moments.</p>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="frame crop" role="img" aria-label="A tailor working with soft ivory and blush silk fabric on a dress form in a sunlit boutique studio">
+          <img alt="" loading="eager"
+               style="left:-90.43%; top:-61.98%; width:242.32%; height:181.84%;"
+               src="https://www.figma.com/api/mcp/asset/8a8f1f1a-3c43-40fb-a865-2252135a8f72.png">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. ACHIEVEMENT SECTION ============ -->
+  <section class="achieve" id="about">
+    <div class="wrap">
+      <div class="top">
+        <div class="craft-photo">
+          <div class="crop" role="img" aria-label="Close-up of a tailor's hands carefully stitching warm ivory fabric">
+            <img alt="" loading="lazy"
+                 style="left:-161.8%; top:-107.1%; width:397.3%; height:298.3%;"
+                 src="https://www.figma.com/api/mcp/asset/b3f0bfcc-19cf-4fa3-917b-ab81098e1fd5.png">
+          </div>
+        </div>
+
+        <div class="approach">
+          <h2 class="h2">Every stitch has a story.</h2>
+          <p class="lead">A well-made outfit is more than something you wear. It’s the confidence you feel when it fits comfortably and looks the way you imagined.</p>
+          <p class="lead">At Mathi Tailoring, we take the time to understand your ideas, pay attention to the details and create pieces you’ll be happy to wear.</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="num">7<sup>+</sup></div>
+          <p class="cap">years of tailoring experience</p>
+        </div>
+        <div class="stat">
+          <div class="num">100+</div>
+          <p class="cap">outfits designed and stitched</p>
+        </div>
+        <div class="stat">
+          <div class="num">300+</div>
+          <p class="cap">happy clients</p>
+        </div>
+        <div class="stat">
+          <div class="num">One-to-one</div>
+          <p class="cap">attention for every design</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. LEAD FORM SECTION ============ -->
+  <section class="lead-form" id="contact">
+    <div class="grid">
+      <div class="lf-left">
+        <div class="intro">
+          <h2 class="h2">Have an outfit in mind?<br class="br-d"> Let’s make it happen.</h2>
+          <p class="lead">Tell us a little about what you’re looking for. Whether you have a complete design or just an idea, we’d love to hear about it.</p>
+        </div>
+        <div class="lf-photo">
+          <div class="crop" role="img" aria-label="Curated ivory, blush, and terracotta fabric swatches with thread spools and measuring tape">
+            <img alt="" loading="lazy"
+                 style="left:-133.44%; top:-97.97%; width:293.2%; height:220.0%;"
+                 src="https://www.figma.com/api/mcp/asset/002b2795-5c03-48a5-a96e-c8a06e7dd68d.png">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <form id="enquiryForm" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" placeholder="Enter your name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" placeholder="Your phone number" autocomplete="tel" inputmode="tel" required>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="submit-wrap">
+            <button type="submit" class="btn btn-primary" id="submitBtn">Send My Enquiry</button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            <p class="form-note">We’ll get in touch to discuss your design, fitting and next steps.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. OCCASIONS SECTION ============ -->
+  <section class="occasions" id="occasions">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2">An outfit for every moment.</h2>
+        <p class="lead">Some days call for something extraordinary. Others simply call for something that feels like you. Whatever the occasion, we’ll help you create an outfit you’ll enjoy wearing.</p>
+      </div>
+
+      <div class="occ-grid">
+        <article class="card">
+          <div class="pic crop" role="img" aria-label="Bespoke ivory and champagne wedding celebration outfit">
+            <img alt="" loading="lazy" style="left:-215.3%; top:-176.8%; width:485.1%; height:420.1%;"
+                 src="https://www.figma.com/api/mcp/asset/82f4e02d-a50e-49aa-b2e9-e2a21f507fb8.png">
+          </div>
+          <div class="txt">
+            <h3 class="h3">Weddings &amp; celebrations</h3>
+            <p class="body">From elegant wedding looks to outfits for family celebrations, let’s create something worthy of the moment.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="pic crop" role="img" aria-label="Custom festive traditional silk outfit in warm terracotta and muted gold">
+            <img alt="" loading="lazy" style="left:-45.5%; top:-31.25%; width:148.6%; height:170.5%;"
+                 src="https://www.figma.com/api/mcp/asset/703955e7-5c8d-40ea-b489-db28f50ebff4.png">
+          </div>
+          <div class="txt">
+            <h3 class="h3">Festivals &amp; traditions</h3>
+            <p class="body">Celebrate in an outfit that brings together your personal style and the traditions you love.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="pic crop" role="img" aria-label="Tailored muted blush satin evening dress during a boutique fitting">
+            <img alt="" loading="lazy" style="left:-44.8%; top:-50.9%; width:148.6%; height:170.5%;"
+                 src="https://www.figma.com/api/mcp/asset/b35f8900-39e6-4a6f-a81f-109d103b69a7.png">
+          </div>
+          <div class="txt">
+            <h3 class="h3">Parties &amp; special events</h3>
+            <p class="body">Have a design saved on your phone? Let’s turn that inspiration into an outfit made for you.</p>
+          </div>
+        </article>
+
+        <article class="card wide">
+          <div class="pic crop" role="img" aria-label="Effortlessly tailored cream linen dress and soft beige cotton separates">
+            <img alt="" loading="lazy" style="left:-20.75%; top:-40.2%; width:123.4%; height:217.9%;"
+                 src="https://www.figma.com/api/mcp/asset/77e142e6-1b70-4feb-9448-0d3be3ae0c41.png">
+          </div>
+          <div class="txt">
+            <h3 class="h3">Everyday wear</h3>
+            <p class="body">Comfortable, flattering and easy to wear—because your everyday clothes deserve a great fit too.</p>
+          </div>
+        </article>
+
+        <article class="card wide">
+          <div class="pic crop" role="img" aria-label="Custom-fitted warm camel and brown tailored blazer and trousers">
+            <img alt="" loading="lazy" style="left:2.6%; top:-28.6%; width:97.4%; height:171.9%;"
+                 src="https://www.figma.com/api/mcp/asset/5079cd96-7c24-413c-b22b-f277e58c2f4a.png">
+          </div>
+          <div class="txt">
+            <h3 class="h3">Workwear</h3>
+            <p class="body">Look polished and feel comfortable in pieces tailored to your style and routine.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="center-cta">
+        <a class="btn btn-primary" href="#contact">Discuss Your Outfit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. REVIEWS / FEEDBACK SECTION ============ -->
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2">Kind words from our clients</h2>
+        <p class="lead">The best part of what we do is seeing someone light up when they put on their finished outfit.</p>
+      </div>
+
+      <div class="rev-grid">
+        <article class="rev">
+          <div>
+            <div class="qmark" aria-hidden="true">“</div>
+            <p class="quote">“I am very satisfied with the stitching and the dress was what I expected it to be.”</p>
+          </div>
+          <p class="who">— Priya Nair</p>
+        </article>
+
+        <article class="rev">
+          <div>
+            <div class="qmark" aria-hidden="true">“</div>
+            <p class="quote">“I brought a photo saved on my phone and Mathi Tailoring turned it into the most comfortable festive outfit I own. The neckline and sleeves sit effortlessly.”</p>
+          </div>
+          <p class="who">— Divya Krishnan</p>
+        </article>
+
+        <article class="rev">
+          <div>
+            <div class="qmark" aria-hidden="true">“</div>
+            <p class="quote">“They listened so patiently during my sister’s wedding fittings. Every seam was neat, and I felt completely at ease wearing it all day.”</p>
+          </div>
+          <p class="who">— Meenakshi Sundaram</p>
+        </article>
+
+        <article class="rev">
+          <div>
+            <div class="qmark" aria-hidden="true">“</div>
+            <p class="quote">“It is rare to find a tailor who cares just as much about everyday cotton kurtas as bridal blouses. The fit feels made for me.”</p>
+          </div>
+          <p class="who">— Ananya Rao</p>
+        </article>
+
+        <article class="rev">
+          <div>
+            <div class="qmark" aria-hidden="true">“</div>
+            <p class="quote">“Delivered right on time for my office celebration, with zero last-minute stress. Everyone asked where I had my outfit stitched.”</p>
+          </div>
+          <p class="who">— Kavitha Menon</p>
+        </article>
+
+        <article class="rev">
+          <div>
+            <div class="qmark" aria-hidden="true">“</div>
+            <p class="quote">“Warm, welcoming, and genuinely thoughtful suggestions on fabric drape. I always leave feeling confident about how my outfit will turn out.”</p>
+          </div>
+          <p class="who">— Revathi Balan</p>
+        </article>
+      </div>
+
+      <div class="center-cta">
+        <a class="btn btn-secondary" href="#reviews">Read More Reviews</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. FREQUENTLY ASKED QUESTIONS SECTION ============ -->
+  <section class="faq" id="faqs">
+    <div class="wrap">
+      <h2 class="h2">A few things you might want to know</h2>
+
+      <div class="faq-list">
+        <details class="qa">
+          <summary>Do I need to bring a design with me?
+            <span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></span>
+          </summary>
+          <p class="ans">Send us an enquiry above and we’ll be happy to talk this through with you.</p>
+        </details>
+
+        <details class="qa">
+          <summary>Can I bring my own fabric?
+            <span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></span>
+          </summary>
+          <p class="ans">Send us an enquiry above and we’ll be happy to talk this through with you.</p>
+        </details>
+
+        <details class="qa">
+          <summary>How long will it take to make my outfit?
+            <span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></span>
+          </summary>
+          <p class="ans">Send us an enquiry above and we’ll be happy to talk this through with you.</p>
+        </details>
+
+        <details class="qa">
+          <summary>How much does a custom outfit cost?
+            <span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></span>
+          </summary>
+          <p class="ans">Send us an enquiry above and we’ll be happy to talk this through with you.</p>
+        </details>
+
+        <details class="qa">
+          <summary>Will I need to come in for a fitting?
+            <span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></span>
+          </summary>
+          <p class="ans">Send us an enquiry above and we’ll be happy to talk this through with you.</p>
+        </details>
+
+        <details class="qa">
+          <summary>Can you make an outfit using a reference picture?
+            <span class="qa-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></span>
+          </summary>
+          <p class="ans">Send us an enquiry above and we’ll be happy to talk this through with you.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ 8. FOOTER SECTION ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="f-cta">
+      <div class="txt">
+        <h2 class="h2">Let’s create something<br class="br-d"> you’ll love to wear.</h2>
+        <p>From your first idea to the final fitting, Mathi Tailoring is here to help you feel confident in what you wear.</p>
+      </div>
+      <a class="btn btn-primary" href="#contact">Get in Touch</a>
+    </div>
+
+    <div class="f-cols">
+      <div class="f-col biz">
+        <p class="f-brand">Mathi Tailoring</p>
+        <p>Custom Tailoring &amp; Design</p>
+      </div>
+
+      <div class="f-col">
+        <h3 class="f-head">Quick links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#occasions">Occasions</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#faqs">FAQs</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="f-col">
+        <h3 class="f-head">Contact details</h3>
+        <ul>
+          <li>Phone: [Phone number]</li>
+          <li>Email: [Email address]</li>
+          <li>Address: [Business address]</li>
+          <li>Working hours: [Days and hours]</li>
+        </ul>
+      </div>
+
+      <div class="f-col">
+        <h3 class="f-head">Social media</h3>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="f-bottom">
+      <p>© [Year] Mathi Tailoring. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ====== Google Apps Script web app URL ======
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDjs2-maOHsNeV4dm9gMPfdkJSecfFgivWIQIDv57kuX_5Ri45U8ZQ2J7fx1QO44H2LQ/exec";
+
+  // ----- Mobile nav toggle -----
+  (function () {
+    var toggle = document.getElementById("navToggle");
+    var nav = document.getElementById("primaryNav");
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  })();
+
+  // ----- Enquiry form -> Google Sheets -----
+  var form = document.getElementById("enquiryForm");
+  var submitBtn = document.getElementById("submitBtn");
+  var statusBox = document.getElementById("formStatus");
+  var BTN_LABEL = "Send My Enquiry";
+
+  function setStatus(type, message) {
+    statusBox.className = "form-status show " + type;
+    statusBox.textContent = message;
+  }
+
+  function showSuccess() {
+    submitBtn.disabled = false;
+    submitBtn.textContent = BTN_LABEL;
+    form.reset();
+    setStatus("ok", "Thank you! Your enquiry has been sent. We’ll be in touch soon.");
+  }
+
+  function showError() {
+    submitBtn.disabled = false;
+    submitBtn.textContent = BTN_LABEL;
+    setStatus("err", "Sorry, something went wrong. Please check your connection and try again.");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    var nameEl = document.getElementById("name");
+    var emailEl = document.getElementById("email");
+    var phoneEl = document.getElementById("phone");
+
+    var name = nameEl.value.trim();
+    var email = emailEl.value.trim();
+    var phone = phoneEl.value.trim();
+
+    [nameEl, emailEl, phoneEl].forEach(function (el) { el.classList.remove("invalid"); });
+
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    var phoneOk = phone.replace(/\D/g, "").length >= 7;
+
+    if (!name || !emailOk || !phoneOk) {
+      if (!name) nameEl.classList.add("invalid");
+      if (!emailOk) emailEl.classList.add("invalid");
+      if (!phoneOk) phoneEl.classList.add("invalid");
+      setStatus("err", "Please enter your name, a valid email address and a valid phone number.");
+      return;
+    }
+
+    statusBox.className = "form-status";
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+
+    var url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(function () { showSuccess(); })
+      .catch(function () { showError(); });
+  });
+</script>
+</body>
+</html>
